@@ -1,0 +1,22 @@
+## get-all-managed-applications.graphql
+# Query to fetch all managed applications
+# Description: Retrieves managed application details with pagination.
+
+	query ListAllApplications($skip: Int = 0, $take: Int = 100) {
+	  appMngt_Applications(skip: $skip, take: $take) {
+	    totalCount
+	    pageInfo { hasNextPage }
+	    items {
+	      id
+	      name
+	      vendor
+	      version
+	      packageName
+	      operatingSystem
+	      architecture
+	      language
+	      createdAt
+	      updatedAt
+	    }
+	  }
+}

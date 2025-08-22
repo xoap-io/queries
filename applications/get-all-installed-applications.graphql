@@ -1,0 +1,21 @@
+## get-all-installed-applications.graphql
+# Query to fetch all installed applications on nodes
+# Description: Retrieves installed software details for each node with pagination.
+
+	query NodesWithSoftware($skip: Int = 0, $take: Int = 500) {
+	  configMngt_Nodes(skip: $skip, take: $take) {
+	    totalCount
+	    pageInfo { hasNextPage }
+	    items {
+	      id
+	      nodeName
+	      lastSystem {
+	        software {
+	          displayName
+	          displayVersion
+	          publisher
+	        }
+	      }
+	    }
+	  }
+}

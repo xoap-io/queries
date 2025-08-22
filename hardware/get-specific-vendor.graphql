@@ -1,0 +1,23 @@
+## get-specific-vendor.graphql
+# Query to fetch Lenovo hardware nodes
+# Description: Retrieves Lenovo nodes with pagination and basic details.
+
+	query LenovoFlatNodes($skip: Int = 0, $take: Int = 5) {
+	  configMngt_FlatNodes(
+	    skip: $skip
+	    take: $take
+	    where: { csManufacturer: { eq: "LENOVO" } }
+	    order: [{ nodeName: ASC }]
+	  ) {
+	    totalCount
+	    pageInfo { hasNextPage }
+	    items {
+	      id
+	      nodeName
+	      csManufacturer
+	      csModel
+	      osName
+	      osVersion
+	    }
+	  }
+}
